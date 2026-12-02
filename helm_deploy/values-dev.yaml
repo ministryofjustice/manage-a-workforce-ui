@@ -31,7 +31,6 @@ generic-service:
       - moj_cloud_platform
       - prisons
       - unilink_staff
-      - internal
 
 generic-prometheus-alerts:
   businessHoursOnly: true

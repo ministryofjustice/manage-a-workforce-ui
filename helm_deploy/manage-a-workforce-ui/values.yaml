@@ -93,6 +93,7 @@ generic-service:
       - digital_staff_and_mojo
       - prisons
       - probation
+      - internal
 
 generic-prometheus-alerts:
   targetApplication: manage-a-workforce-ui

@@ -44,7 +44,7 @@
         <div class="predictor-badge__stats">
             <span class="predictor-badge__level">{{ getRiskLevelText(params.band) }}</span>
             {% if showScore %}
-                <span class="predictor-badge__score">{{params.score}}%</span>
+                <span class="predictor-badge__score">{{ params.score | decimalPlaces }}%</span>
                 <span class="predictor-badge__static_or_dynamic">{{ getStaticOrDynamic(params.staticOrDynamic) }}</span>
             {% endif %}
         </div>

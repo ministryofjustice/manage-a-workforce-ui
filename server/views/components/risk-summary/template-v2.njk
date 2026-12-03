@@ -2,6 +2,9 @@
     <div class="{{getRiskLevelClass(params.risk.allReoffendingPredictor.band)}}">
         <span class="predictor-badge__type_and_level">All Reoffending Predictor <strong>{{getRiskLevelText(params.risk.allReoffendingPredictor.band)}}</strong>
         </span>
+        {% if params and params.risk.allReoffendingPredictor.band !== 'UNAVAILABLE' and params.risk.allReoffendingPredictor.band !== 'NOT_FOUND' %}
+            <span class="predictor-badge__score">{{ params.risk.allReoffendingPredictor.score | decimalPlaces }}%</span>
+        {% endif %}
         <span class="predictor-badge__static_or_dynamic">{{getStaticOrDynamic(params.risk.allReoffendingPredictor.staticOrDynamic)}}</span>
     </div>
 </div>
@@ -16,6 +19,9 @@
     <div class="{{getRiskLevelClass(params.risk.combinedSeriousReoffendingPredictor.band)}}">
         <span class="predictor-badge__type_and_level">Combined Serious Reoffending Predictor <strong>{{getRiskLevelText(params.risk.combinedSeriousReoffendingPredictor.band)}}</strong>
         </span>
+        {% if params and params.risk.combinedSeriousReoffendingPredictor.band !== 'UNAVAILABLE' and params.risk.combinedSeriousReoffendingPredictor.band !== 'NOT_FOUND' %}
+            <span class="predictor-badge__score">{{ params.risk.combinedSeriousReoffendingPredictor.score | decimalPlaces }}%</span>
+        {% endif %}
         <span class="predictor-badge__static_or_dynamic">{{getStaticOrDynamic(params.risk.combinedSeriousReoffendingPredictor.staticOrDynamic)}}</span>
     </div>
 </div>

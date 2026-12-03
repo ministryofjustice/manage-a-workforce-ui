@@ -185,7 +185,7 @@ context('Summary', () => {
     const summaryPage = Page.verifyOnPage(SummaryPage)
     summaryPage.riskTitle().should('have.text', 'Risk')
     cy.get('#risk .govuk-summary-list').getSummaryList().should('deep.equal', {
-      'Risk assessment': 'OGRS LOW Static ROSH VERY HIGH Static RSR HIGH Static',
+      'Risk assessment': 'OGRS LOW 26% Static ROSH VERY HIGH Static RSR HIGH 8.5% Static',
       'Active risk registrations': 'ALT Under MAPPA Arrangements, Suicide/self-harm',
       OASys: 'CHECK OASYS Uploaded 27 January 2022',
     })
@@ -201,7 +201,7 @@ context('Summary', () => {
     summaryPage.riskTitle().should('have.text', 'Risk')
     cy.get('#risk .govuk-summary-list').getSummaryList().should('deep.equal', {
       'Risk assessment':
-        'All Reoffending Predictor MEDIUM Dynamic RISK OF SERIOUS HARM VERY HIGH Static Combined Serious Reoffending Predictor HIGH Dynamic',
+        'All Reoffending Predictor MEDIUM 16% Dynamic RISK OF SERIOUS HARM VERY HIGH Static Combined Serious Reoffending Predictor HIGH 0.6% Dynamic',
       'Active risk registrations': 'ALT Under MAPPA Arrangements, Suicide/self-harm',
       OASys: 'CHECK OASYS Uploaded 27 January 2022',
     })

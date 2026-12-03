@@ -213,13 +213,13 @@ context('Risk', () => {
       .v2Widget()
       .eq(0)
       .trimTextContent()
-      .should('equal', 'Combined Serious Reoffending Predictor HIGH 0.55% Dynamic Last updated: 1 December 2025')
+      .should('equal', 'Combined Serious Reoffending Predictor HIGH 0.6% Dynamic Last updated: 1 December 2025')
 
     riskPage
       .v2Widget()
       .eq(1)
       .trimTextContent()
-      .should('equal', 'All Reoffending Predictor MEDIUM 15.99% Dynamic Last updated: 1 December 2025')
+      .should('equal', 'All Reoffending Predictor MEDIUM 16% Dynamic Last updated: 1 December 2025')
   })
 
   it('Displays Not Found Assessment', () => {

@@ -102,6 +102,11 @@
     {% set reductionsTotal = reductionsTotal | decimalPlaces %}
 
     {% set contractedHours = offenderManager.reductions[0].contractedHours | default(0) %}
+    {% if contractedHours === 0 or offenderManager.reductions[0].contractedHours | length %}
+        {%  set contractedHours = '-' %}
+    {% else %}
+        {% set contractedHours = contractedHours + contractedHours | pluralise(" hour") %}
+    {% endif %}
 
     {%- set tableRow = [
       {
@@ -138,7 +143,7 @@
           }
       },
       {
-          text: contractedHours + contractedHours | pluralise(" hour"),
+          text: contractedHours,
           attributes: {
               "data-sort-value": contractedHours
          }

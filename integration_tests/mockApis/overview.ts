@@ -18,8 +18,6 @@ export default {
           grade: 'PO',
           code: 'OM2',
           totalCases: 22,
-          totalReductionHours: 10,
-          nextReductionChange: '2022-11-03T09:00:00Z',
           caseTotals: {
             a: 6,
             b: 10,
@@ -54,8 +52,6 @@ export default {
           grade: 'PO',
           code: 'OM2',
           totalCases: 22,
-          totalReductionHours: 10,
-          nextReductionChange: '2022-11-03T09:00:00Z',
           caseTotals: {
             a: 6,
             b: 10,
@@ -88,8 +84,6 @@ export default {
           grade: 'PO',
           code: 'OM6',
           totalCases: 22,
-          totalReductionHours: 10,
-          nextReductionChange: '2022-11-03T09:00:00Z',
           caseTotals: {
             a: 6,
             b: 10,

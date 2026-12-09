@@ -29,7 +29,11 @@
 {% if params %}
     <div class="rosh-widget {{ getOgrsBandingClass(params.scoreLevel) }}">
         <h3 class="govuk-heading-m">
-            <strong>{{ getRiskLevelText(params.scoreLevel) }}</strong> OGRS <span>{{ params.twoYears | decimalPlaces }}%</span></h3>
+            <strong>{{ getRiskLevelText(params.scoreLevel) }}</strong> OGRS
+            {% if params.twoYears and params.twoYears is number %}
+                <span>{{ params.twoYears | decimalPlaces }}%</span>
+            {% endif %}
+        </h3>
         <p class="govuk-body-m">Offender group reconviction scale<br>
             <span class="govuk-body-s govuk-hint">Last updated: {{ completedDate | dateFormat | default("Not known") }}</span></p>
     </div>

@@ -131,6 +131,36 @@ context('Summary', () => {
     cy.get('#sentence .govuk-summary-list').getSummaryList().should('deep.equal', {
       Offence: 'Common assault and battery Contrary to section 39 of the Criminal Justice Act 1988.',
       Order: 'SA2020 Suspended Sentence Order (6 Months) Start date: 1 September 2021 End date: 28 September 2021',
+      'Licence conditions': 'Standard licence conditions apply. View the licence conditions policy framework',
+      Requirements: 'Unpaid Work: Regular 100 Hours',
+    })
+  })
+
+  it('Sentence with licence conditions visible on page', () => {
+    cy.task('stubGetRiskV1')
+    cy.visit('/pdu/PDU1/J678910/convictions/1/case-view')
+    cy.task('stubGetUnallocatedCase', {
+      licenceConditions: [
+        {
+          mainCategory: 'Curfew Arrangement',
+          subCategory:
+            'Confine yourself to an address approved by your supervising officer between the hours of [TIME] and [TIME] daily unless otherwise authorised by your supervising officer. This condition will be reviewed by your supervising officer on a WEEKLY basis and may be amended or removed if it is felt that the level of risk that you present has reduced appropriately.',
+        },
+        {
+          mainCategory: 'Drug Testing Condition',
+          subCategory:
+            'NOTIFY YOUR SUPERVISING OFFICER IF YOU upload, add, modify or stream any material on any site or app related to PODCASTS',
+        },
+      ],
+    })
+    cy.reload()
+    const summaryPage = Page.verifyOnPage(SummaryPage)
+    summaryPage.sentenceTitle().should('have.text', 'Sentence')
+    cy.get('#sentence .govuk-summary-list').getSummaryList().should('deep.equal', {
+      Offence: 'Common assault and battery Contrary to section 39 of the Criminal Justice Act 1988.',
+      Order: 'SA2020 Suspended Sentence Order (6 Months) Start date: 1 September 2021 End date: 28 September 2021',
+      'Licence conditions':
+        'Standard licence conditions apply. View the licence conditions policy framework Additional licence conditions Curfew Arrangement Confine yourself to an address approved by your supervising officer between the hours of [TIME] and [TIME] daily unless otherwise authorised by your supervising officer. This condition will be reviewed by your supervising officer on a WEEKLY basis and may be amended or removed if it is felt that the level of risk that you present has reduced appropriately. Imposed (release) date: Drug Testing Condition NOTIFY YOUR SUPERVISING OFFICER IF YOU upload, add, modify or stream any material on any site or app related to PODCASTS Imposed (release) date:',
       Requirements: 'Unpaid Work: Regular 100 Hours',
     })
   })
@@ -145,6 +175,7 @@ context('Summary', () => {
     cy.get('#sentence .govuk-summary-list').getSummaryList().should('deep.equal', {
       Offence: 'Common assault and battery Contrary to section 39 of the Criminal Justice Act 1988.',
       Order: 'SA2020 Suspended Sentence Order (6 Months) Start date: 1 September 2021 End date: 28 September 2021',
+      'Licence conditions': 'Standard licence conditions apply. View the licence conditions policy framework',
       Requirements: 'There are no requirements to display.',
     })
   })
@@ -159,6 +190,7 @@ context('Summary', () => {
     cy.get('#sentence .govuk-summary-list').getSummaryList().should('deep.equal', {
       Offence: 'Common assault and battery Contrary to section 39 of the Criminal Justice Act 1988.',
       Order: 'SA2020 Suspended Sentence Order Start date: 1 September 2021 End date: Invalid Date',
+      'Licence conditions': 'Standard licence conditions apply. View the licence conditions policy framework',
       Requirements: 'Unpaid Work: Regular 100 Hours',
     })
   })
@@ -174,6 +206,7 @@ context('Summary', () => {
       Offence:
         'Common assault and battery Contrary to section 39 of the Criminal Justice Act 1988. Attempt theft from the person of another Contrary to section 1(1) of the Criminal Attempts Act 1981. Assault by beating Contrary to section 39 of the Criminal Justice Act 1988.',
       Order: 'SA2020 Suspended Sentence Order (8 Months) Start date: 2 September 2021 End date: 1 December 2021',
+      'Licence conditions': 'Standard licence conditions apply. View the licence conditions policy framework',
       Requirements:
         'Unpaid Work: Regular 100 Hours Rehabilitation Activity Requirement (RAR): Regular 20 Days Court - Accredited Programme - Building Better Relationships: Regular 20 Days',
     })

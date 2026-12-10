@@ -1,5 +1,6 @@
 import Address from './Address'
 import Manager from './Manager'
+import LicenceCondition from './LicenceCondition'
 
 export default interface AllocatedCase {
   name: string
@@ -24,6 +25,7 @@ interface AllocatedEvent {
   sentence?: AllocatedEventSentence
   offences: AllocatedEventOffences[]
   requirements: AllocatedEventRequirement[]
+  licenceConditions: LicenceCondition[]
 }
 
 interface AllocatedEventRequirement {

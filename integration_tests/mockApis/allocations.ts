@@ -395,6 +395,79 @@ export default {
       },
     })
   },
+  stubGetAllocatedCaseWithLicenceConditions: (overrides): SuperAgentRequest => {
+    return stubForAllocation({
+      request: {
+        method: 'GET',
+        urlPattern: `/cases/allocated/J678910`,
+      },
+      response: {
+        status: 200,
+        headers: { 'Content-Type': 'application/json;charset=UTF-8' },
+        jsonBody: {
+          name: 'Dylan Adam Armstrong',
+          crn: 'J678910',
+          pncNumber: 'D/9874483AB',
+          gender: 'Male',
+          dateOfBirth: '1984-09-27',
+          age: 37,
+          tier: 'C',
+          provisionalTier: false,
+          address: null,
+          nextAppointmentDate: null,
+          activeEvents: [
+            {
+              number: 1,
+              failureToComplyCount: 0,
+              failureToComplyStartDate: '2025-10-15',
+              sentence: null,
+              offences: [],
+              requirements: [],
+            },
+            {
+              number: 2,
+              failureToComplyCount: 0,
+              failureToComplyStartDate: '2025-10-14',
+              sentence: {
+                description: 'ORA Community Order',
+                startDate: '2025-10-14',
+                endDate: '2026-04-13',
+                length: '6 Months',
+              },
+              offences: [
+                {
+                  mainOffence: true,
+                  mainCategory: 'Common assault and battery',
+                  subCategory: 'Contrary to section 39 of the Criminal Justice Act 1988.',
+                },
+              ],
+              requirements: [
+                {
+                  mainCategory: 'Unpaid Work',
+                  subCategory: 'Regular',
+                  length: '100 Hours',
+                },
+              ],
+              licenceConditions: [
+                {
+                  mainCategory: 'Curfew Arrangement',
+                  subCategory:
+                    'Confine yourself to an address approved by your supervising officer between the hours of [TIME] and [TIME] daily unless otherwise authorised by your supervising officer. This condition will be reviewed by your supervising officer on a WEEKLY basis and may be amended or removed if it is felt that the level of risk that you present has reduced appropriately.',
+                },
+                {
+                  mainCategory: 'Drug Testing Condition',
+                  subCategory:
+                    'NOTIFY YOUR SUPERVISING OFFICER IF YOU upload, add, modify or stream any material on any site or app related to PODCASTS',
+                },
+              ],
+            },
+          ],
+          outOfAreaTransfer: false,
+          ...overrides,
+        },
+      },
+    })
+  },
   stubGetAllocatedOutOfAreaCase: (): SuperAgentRequest => {
     return stubForAllocation({
       request: {

@@ -75,6 +75,7 @@
               classes: "blue-background",
               html: reallocationInsetHtml
             }) }}
+            {% set licenceConditions = [] %}
 
             {% for event in events %}
 
@@ -164,8 +165,51 @@
                     </dl>
                 </section>
 
+                {% for licenceCondition in event.licenceConditions %}
+                    {% set licenceConditions = (licenceConditions.push(licenceCondition), licenceConditions) %}
+                {% endfor %}
+
             {% endfor -%}
 
+            <section class="app-summary-card app-summary-card--large-title govuk-!-margin-top-4 app-summary-card-pad govuk-!-margin-bottom-6" id="licence-conditions">
+                <dl class="govuk-summary-list">
+                    <div class="govuk-summary-list__row govuk-summary-list__row_greyback">
+                        <dt class="govuk-summary-list__key govuk-!-padding-left-3">Licence conditions</dt>
+                    </div>
+
+                    <div class="app-summary-card__body">
+                        <dl class="govuk-summary-list">
+                            <div class="govuk-summary-list__row">
+                                <dt>
+                                    <h3 class="govuk-caption-m govuk-!-margin-top-0 govuk-!-margin-bottom-1" id="licence-conditions-standard">Standard licence conditions apply. View the <a class="govuk-link govuk-link--no-visited-state" id="licence-conditions-policy-framework-link" rel="noopener" target="_blank" href="https://www.gov.uk/government/publications/licence-conditions-policy-framework">Licence conditions policy framework</a> (opens in a new tab)</h3>
+                                    <h3 class="govuk-heading-s govuk-!-margin-top-0 govuk-!-margin-bottom-1">
+                                        Additional licence conditions
+                                    </h3>
+                                    {% if licenceConditions | length !== 0 %}
+                                        {%- for licenceCondition in licenceConditions if licenceConditions %}
+                                            <details class="govuk-details govuk-!-margin-bottom-3">
+                                                <summary class="govuk-details__summary" id="additional-licence-conditions">
+                                                    <span class="govuk-details__summary-text">
+                                                        {{ licenceCondition.mainCategory }}
+                                                    </span>
+                                                </summary>
+                                                <div class="govuk-details__text">
+                                                    <ul class="govuk-list govuk-list--bullet">
+                                                        <li>{{ licenceCondition.subCategory }}</li>
+                                                        <li class="govuk-!-font-weight-bold">Imposed (release) date: </li>
+                                                    </ul>
+                                                </div>
+                                            </details>
+                                        {% endfor -%}
+                                    {% else -%}
+                                        <p class="govuk-!-margin-top-0" id="no-additional-licence-conditions">There are no additional licence conditions to display</p>
+                                    {% endif %}
+                                </dt>
+                            </div>
+                        </dl>
+                    </div>
+                </dl>
+            </section>
         </div>
     </section>
 

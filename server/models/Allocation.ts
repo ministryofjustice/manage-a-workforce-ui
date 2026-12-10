@@ -3,6 +3,7 @@ import Requirement from './Requirement'
 import Document from './Document'
 import Assessment from './Assessment'
 import Address from './Address'
+import LicenceCondition from './LicenceCondition'
 
 export default interface Allocation {
   name: string
@@ -16,6 +17,7 @@ export default interface Allocation {
   offences: Offence[]
   expectedSentenceEndDate: string
   requirements: Requirement[]
+  licenceConditions: LicenceCondition[]
   pncNumber: string
   courtReport: Document
   cpsPack: Document

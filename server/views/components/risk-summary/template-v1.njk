@@ -2,7 +2,8 @@
     <div class="{{getRiskLevelClass(params.risk.groupReconvictionScore.scoreLevel)}}">
         <span class="predictor-badge__type_and_level">OGRS <strong>{{getRiskLevelText(params.risk.groupReconvictionScore.scoreLevel)}}</strong>
         </span>
-        {% if params and params.risk.groupReconvictionScore.scoreLevel !== 'UNAVAILABLE' and params.risk.groupReconvictionScore.scoreLevel !== 'NOT_FOUND' %}
+        {% if params and params.risk.groupReconvictionScore.scoreLevel !== 'UNAVAILABLE' and params.risk.groupReconvictionScore.scoreLevel !== 'NOT_FOUND'
+            and params.risk.groupReconvictionScore.twoYears and params.risk.groupReconvictionScore.twoYears is number %}
             <span  class="predictor-badge__score">{{ params.risk.groupReconvictionScore.twoYears | decimalPlaces }}%</span>
         {% endif %}
         <span class="predictor-badge__static_or_dynamic">Static</span>
@@ -19,7 +20,8 @@
     <div class="{{getRiskLevelClass(params.risk.riskOfSeriousRecidivismScore.scoreLevel)}}">
         <span class="predictor-badge__type_and_level">RSR <strong>{{getRiskLevelText(params.risk.riskOfSeriousRecidivismScore.scoreLevel)}}</strong>
         </span>
-        {% if params and params.risk.riskOfSeriousRecidivismScore.scoreLevel !== 'UNAVAILABLE' and params.risk.riskOfSeriousRecidivismScore.scoreLevel !== 'NOT_FOUND' %}
+        {% if params and params.risk.riskOfSeriousRecidivismScore.scoreLevel !== 'UNAVAILABLE' and params.risk.riskOfSeriousRecidivismScore.scoreLevel !== 'NOT_FOUND'
+            and params.risk.riskOfSeriousRecidivismScore.percentageScore and params.risk.riskOfSeriousRecidivismScore.percentageScore is number %}
             <span  class="predictor-badge__score">{{ params.risk.riskOfSeriousRecidivismScore.percentageScore | decimalPlaces }}%</span>
         {% endif %}
         <span class="predictor-badge__static_or_dynamic">Static</span>

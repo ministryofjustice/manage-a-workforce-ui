@@ -113,11 +113,11 @@
                 <div class="govuk-summary-list__row">
                     <dt class="govuk-summary-list__key">Licence conditions</dt>
                     <dd class="govuk-summary-list__value">
-                        <h3 class="govuk-caption-m govuk-!-margin-top-0 govuk-!-margin-bottom-1"> Standard licence conditions apply. View the <a class="govuk-link govuk-link--no-visited-state" id="licence-conditions-policy-framework-link" rel="noopener" target="_blank" href="https://www.gov.uk/government/publications/licence-conditions-policy-framework">licence conditions policy framework </a> </h3>
+                        <h3 class="govuk-caption-m govuk-!-margin-top-0 govuk-!-margin-bottom-1"> Standard licence conditions apply. View the <a class="govuk-link govuk-link--no-visited-state" id="licence-conditions-policy-framework-link" rel="noopener" target="_blank" href="https://www.gov.uk/government/publications/licence-conditions-policy-framework">Licence conditions policy framework</a> (opens in a new tab) </h3>
+                        <h3 class="govuk-heading-s govuk-!-margin-top-0 govuk-!-margin-bottom-1">
+                            Additional licence conditions
+                        </h3>
                         {% if data.licenceConditions | length !== 0 %}
-                            <h3 class="govuk-heading-s govuk-!-margin-top-0 govuk-!-margin-bottom-1">
-                                Additional licence conditions
-                            </h3>
                             {%- for licenceCondition in data.licenceConditions  if data.licenceConditions %}
                                 <details class="govuk-details govuk-!-margin-bottom-3">
                                     <summary class="govuk-details__summary">
@@ -133,6 +133,8 @@
                                     </div>
                                 </details>
                             {% endfor -%}
+                        {% else -%}
+                            <p class="govuk-!-margin-top-0">There are no additional licence conditions to display</p>
                         {% endif %}
                     </dd>
                 </div>

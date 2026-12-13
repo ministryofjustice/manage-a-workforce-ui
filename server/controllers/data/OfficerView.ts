@@ -12,21 +12,9 @@ export default class OfficerView {
 
   grade: string
 
-  capacity: number
-
   code: string
 
   totalCases: number
-
-  weeklyHours: number
-
-  pointsAvailable: number
-
-  pointsUsed: number
-
-  pointsRemaining: number
-
-  lastUpdatedOn: string
 
   caseTotals: CaseTotals
 
@@ -35,8 +23,6 @@ export default class OfficerView {
   caseEndDue: number
 
   releasesDue: number
-
-  reductions: string
 
   lastCaseAllocated: string
 
@@ -47,25 +33,14 @@ export default class OfficerView {
     this.surname = offenderManagerOverview.surname
     this.email = offenderManagerOverview.email
     this.grade = offenderManagerOverview.grade
-    this.capacity = offenderManagerOverview.capacity
     this.code = offenderManagerOverview.code
     this.totalCases = offenderManagerOverview.totalCases
-    this.weeklyHours = offenderManagerOverview.weeklyHours
-
-    this.pointsAvailable = offenderManagerOverview.pointsAvailable
-    this.pointsUsed = offenderManagerOverview.pointsUsed
-    this.pointsRemaining = offenderManagerOverview.pointsRemaining
-    this.lastUpdatedOn = offenderManagerOverview.lastUpdatedOn
 
     this.caseTotals = offenderManagerOverview.caseTotals
     this.paroleReportsDue = offenderManagerOverview.paroleReportsDue
     this.caseEndDue = offenderManagerOverview.caseEndDue
     this.releasesDue = offenderManagerOverview.releasesDue
     this.lastCaseAllocated = this.getLastCaseAllocated(offenderManagerOverview.lastAllocatedEvent)
-    this.reductions = this.getReductions(
-      offenderManagerOverview.totalReductionHours,
-      offenderManagerOverview.nextReductionChange,
-    )
   }
 
   getLastCaseAllocated(lastAllocatedEvent: LastAllocatedEvent): string {
@@ -82,16 +57,5 @@ export default class OfficerView {
       return 'community'
     }
     return 'custody'
-  }
-
-  getReductions(totalReductionHours: number, nextReductionChange: string): string {
-    return `${totalReductionHours}${this.getReductionUntil(nextReductionChange)} `
-  }
-
-  getReductionUntil(nextReductionChange: string): string {
-    if (nextReductionChange) {
-      return ` hours until ${dayjs(nextReductionChange).format(config.dateFormat)}`
-    }
-    return ''
   }
 }

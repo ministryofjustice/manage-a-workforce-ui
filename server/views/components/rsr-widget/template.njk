@@ -37,7 +37,11 @@
 {% else %}
     <div class="rosh-widget {{ getOverallRiskLevelClass(params.scoreLevel) }}">
         <h3 class="govuk-heading-m">
-            <strong>{{ getRiskLevelText(params.scoreLevel) }}</strong> RSR <span>{{ params.percentageScore | decimalPlaces }}%</span></h3>
+            <strong>{{ getRiskLevelText(params.scoreLevel) }}</strong> RSR
+            {% if params.percentageScore and params.percentageScore is number %}
+                <span>{{ params.percentageScore | decimalPlaces }}%</span>
+            {% endif %}
+        </h3>
         <p class="govuk-body-m">Risk of serious recidivism<br>
             <span class="govuk-body-s govuk-hint">Last updated: {{ completedDate | dateFormat | default("Not known") }}</span></p>
     </div>

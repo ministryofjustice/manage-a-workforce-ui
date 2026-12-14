@@ -78,7 +78,7 @@ export default async function nunjucksSetup(
   })
 
   njkEnv.addFilter('decimalPlaces', (num: number, length = 1) => {
-    return Number(num.toFixed(length))
+    return Number.isNaN(num) ? num : Number(num.toFixed(length))
   })
 
   njkEnv.addGlobal('workloadMeasurementUrl', config.nav.workloadMeasurement.url)

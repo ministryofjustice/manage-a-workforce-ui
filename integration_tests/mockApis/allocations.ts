@@ -353,6 +353,7 @@ export default {
           tier: 'C',
           provisionalTier: false,
           address: null,
+          type: 'LICENSE',
           nextAppointmentDate: null,
           activeEvents: [
             {
@@ -414,6 +415,7 @@ export default {
           tier: 'C',
           provisionalTier: false,
           address: null,
+          type: 'LICENSE',
           nextAppointmentDate: null,
           activeEvents: [
             {

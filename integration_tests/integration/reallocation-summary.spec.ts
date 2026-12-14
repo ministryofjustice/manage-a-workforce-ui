@@ -59,7 +59,16 @@ context('Reallocation summary', () => {
       .within(() => cy.get('.govuk-body.govuk-tag--red').should('be.visible').and('contain.text', 'Missing'))
   })
 
-  it('Sentence without licence conditions visible on page', () => {
+  it('Community case should not have licence conditions card', () => {
+    cy.task('stubGetAllocatedCase', { type: 'COMMUNITY' })
+    cy.reload()
+    cy.visit('/pdu/PDU1/J678910/reallocation-case-view')
+    cy.reload()
+    const reallocationCaseViewPage = Page.verifyOnPage(ReallocationCaseViewPage)
+    reallocationCaseViewPage.licenceConditionsTitle().should('not.exist')
+  })
+
+  it('License case without licence conditions visible on page', () => {
     cy.visit('/pdu/PDU1/J678910/reallocation-case-view')
     cy.reload()
     const reallocationCaseViewPage = Page.verifyOnPage(ReallocationCaseViewPage)
@@ -74,7 +83,7 @@ context('Reallocation summary', () => {
     )
   })
 
-  it('Sentence with licence conditions visible on page', () => {
+  it('License case with licence conditions visible on page', () => {
     cy.task('stubGetAllocatedCaseWithLicenceConditions')
     cy.visit('/pdu/PDU1/J678910/reallocation-case-view')
     cy.reload()

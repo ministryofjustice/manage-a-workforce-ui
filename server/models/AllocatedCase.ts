@@ -16,6 +16,7 @@ export default interface AllocatedCase {
   pncNumber: string
   address?: Address
   outOfAreaTransfer: boolean
+  type: string
 }
 
 interface AllocatedEvent {
